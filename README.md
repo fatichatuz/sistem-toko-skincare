@@ -1,115 +1,212 @@
-# SISTEM KASIR CAFE
+# Identitas Mahasiswa
 
-## Nama Mahasiswa
+**Nama** : Fatichatuz Zahro  
+**NIM** : 251240001664
+**Mata Kuliah** : Pemrograman Berorientasi Objek (PBO)  
+**Program** : Sistem Toko Skincare Glow Beauty  
+**Bahasa Pemrograman** : Dart  
+**IDE** : Visual Studio Code  
 
-**Nama :** FATICHATUZ ZAHRO
+---
+## Deskripsi
 
-**NIM :** (251240001664)
+Sistem Toko Skincare Glow Beauty merupakan aplikasi berbasis Command Line Interface (CLI) yang dibuat menggunakan bahasa pemrograman Dart dengan menerapkan konsep Object Oriented Programming (OOP).
 
-**Mata Kuliah :** Pemrograman Berorientasi Objek (Dart)
-
-**Tema :** Sistem Kasir Cafe Berbasis CLI (Terminal)
+Program ini digunakan untuk membantu proses penjualan produk skincare dan makeup, mulai dari melihat daftar produk, menambahkan produk ke keranjang, menghitung total belanja, melakukan pembayaran, hingga mencetak struk transaksi.
 
 ---
 
-# Deskripsi Program
+## Fitur Program
 
-Sistem Kasir Cafe merupakan aplikasi berbasis Command Line Interface (CLI) yang dibuat menggunakan bahasa pemrograman Dart. Program ini digunakan untuk mengelola menu makanan dan minuman pada sebuah cafe, melakukan pencarian menu, menghitung total harga, serta melakukan transaksi pembayaran layaknya sistem kasir sederhana.
-
-Program ini dibuat untuk memenuhi tugas Ujian Akhir Semester (UAS) Mata Kuliah Pemrograman Berorientasi Objek dengan menerapkan konsep-konsep OOP pada bahasa Dart.
-
----
-
-# Fitur Program
-
-Program memiliki beberapa fitur sebagai berikut:
-
-* Menampilkan daftar menu cafe
-* Menambahkan menu makanan
-* Menambahkan menu minuman
-* Mencari menu berdasarkan nama
-* Sistem kasir (pemesanan menu)
-* Menghitung total pembayaran
-* Menghitung kembalian
-* Menampilkan seluruh data menu
-* Simulasi penyimpanan data menggunakan Async/Await
-* Validasi input menggunakan Custom Exception
+- Menampilkan daftar produk skincare dan makeup
+- Menambahkan produk ke keranjang
+- Menampilkan isi keranjang
+- Mencari produk berdasarkan nama atau kode
+- Menghitung total belanja
+- Sistem kasir
+- Pembayaran
+- Menghitung kembalian
+- Mencetak struk transaksi
+- Simulasi penyimpanan transaksi (Async/Await)
 
 ---
 
-# Konsep OOP yang Digunakan
+## Konsep OOP yang Digunakan
 
-Program ini menerapkan konsep-konsep berikut:
+Program ini menerapkan beberapa konsep Object Oriented Programming (OOP), yaitu:
 
-* Class dan Object
-* Encapsulation
-* Inheritance
-* Polymorphism
-* Collection (List)
-* Higher Order Function (`where()` dan `fold()`)
-* Exception Handling
-* Async/Await
+### 1. Class dan Object
+Class yang digunakan:
+
+- Produk
+- Skincare
+- Makeup
+- Transaksi
+- Manager
+- Kasir
 
 ---
 
-# Struktur Folder
+### 2. Encapsulation
+
+Field dibuat private menggunakan tanda (_) kemudian diakses menggunakan Getter dan Setter.
+
+Contoh:
+
+- _nama
+- _harga
+- _kode
+
+---
+
+### 3. Inheritance
+
+Class turunan:
+
+Produk
+
+├── Skincare
+
+└── Makeup
+
+---
+
+### 4. Polymorphism
+
+Method
 
 ```
-project_uas/
+tampilkanInfo()
+```
+
+dioverride pada class Skincare dan Makeup.
+
+---
+
+### 5. Collection
+
+Menggunakan Collection List.
+
+Contoh:
+
+```
+List<Produk>
+List<Transaksi>
+```
+
+---
+
+### 6. Higher Order Function
+
+Menggunakan fungsi bawaan Dart:
+
+- where()
+- fold()
+
+---
+
+### 7. Exception Handling
+
+Menggunakan
+
+```
+try
+catch
+throw
+```
+
+serta class
+
+```
+DataTidakValidException
+```
+
+---
+
+### 8. Async Await
+
+Menggunakan
+
+```
+Future
+async
+await
+```
+
+pada proses penyimpanan transaksi.
+
+---
+
+## Struktur Folder
+
+```
+TOKO_SKINCARE
 │
-├── bin/
+├── bin
 │   └── main.dart
 │
-├── lib/
-│   ├── models/
-│   │   ├── item.dart
-│   │   ├── makanan.dart
-│   │   └── minuman.dart
+├── lib
+│   ├── controllers
+│   │      kasir.dart
+│   │      manager.dart
 │   │
-│   ├── controllers/
-│   │   └── manager.dart
+│   ├── exceptions
+│   │      data_tidak_valid_exception.dart
 │   │
-│   └── exceptions/
-│       └── data_tidak_valid_exception.dart
+│   └── models
+│          produk.dart
+│          skincare.dart
+│          makeup.dart
+│          transaksi.dart
 │
 └── README.md
 ```
 
 ---
 
-# Daftar Menu Cafe
+## Daftar Produk
 
-## Makanan
-
-| Nama Menu      |    Harga |
-| -------------- | -------: |
-| Nasi Goreng    | Rp20.000 |
-| Mie Ayam       | Rp15.000 |
-| Ayam Geprek    | Rp18.000 |
-| Bakso          | Rp17.000 |
-| Soto Ayam      | Rp16.000 |
-| Kentang Goreng | Rp12.000 |
-| Roti Bakar     | Rp10.000 |
-
-## Minuman
-
-| Nama Menu   |    Harga |
-| ----------- | -------: |
-| Es Teh      |  Rp5.000 |
-| Es Jeruk    |  Rp8.000 |
-| Kopi Hitam  | Rp12.000 |
-| Cappuccino  | Rp18.000 |
-| Jus Alpukat | Rp15.000 |
-| Milkshake   | Rp17.000 |
+| Kode | Nama Produk | Harga |
+|------|----------------------------|-----------|
+| SK01 | Facial Wash Wardah | Rp35.000 |
+| SK02 | Serum Somethinc | Rp115.000 |
+| SK03 | Moisturizer Skintific | Rp139.000 |
+| SK04 | Sunscreen Azarine | Rp65.000 |
+| SK05 | Toner Emina | Rp42.000 |
+| MK01 | Lip Tint Implora | Rp28.000 |
+| MK02 | Lip Cream Wardah | Rp55.000 |
+| MK03 | Cushion Skintific | Rp169.000 |
+| MK04 | Loose Powder Emina | Rp49.000 |
+| MK05 | Mascara Maybelline | Rp89.000 |
 
 ---
 
-# Cara Menjalankan Program
+## Menu Program
 
-1. Pastikan Dart SDK telah terinstal.
-2. Buka project menggunakan Visual Studio Code.
-3. Buka Terminal pada folder project.
-4. Jalankan perintah berikut:
+```
+=========================================
+      GLOW BEAUTY SKINCARE STORE
+=========================================
+
+1. Lihat Produk
+2. Tambah ke Keranjang
+3. Lihat Keranjang
+4. Cari Produk
+5. Hitung Total
+6. Sistem Kasir / Cetak Struk
+7. Simpan Transaksi
+8. Keluar
+```
+
+---
+
+## Cara Menjalankan Program
+
+Pastikan Dart SDK sudah terpasang.
+
+Masuk ke folder project.
+
+Jalankan perintah berikut:
 
 ```
 dart run
@@ -121,50 +218,60 @@ atau
 dart run bin/main.dart
 ```
 
-5. Program akan menampilkan menu utama dan siap digunakan.
+---
+
+## Contoh Alur Penggunaan
+
+1. Masukkan nama kasir.
+2. Pilih menu **Lihat Produk**.
+3. Tambahkan produk ke keranjang.
+4. Lihat isi keranjang.
+5. Hitung total belanja.
+6. Pilih menu **Sistem Kasir**.
+7. Masukkan uang pembayaran.
+8. Program mencetak struk beserta kembalian.
+9. Simpan transaksi.
+10. Keluar dari program.
 
 ---
 
-# Contoh Menu Program
+## Contoh Struk
 
 ```
-========== SISTEM KASIR CAFE ==========
+==========================================
+      GLOW BEAUTY SKINCARE STORE
+==========================================
+Kasir : Icha
 
-1. Lihat Daftar Menu
-2. Tambah Makanan
-3. Tambah Minuman
-4. Kasir / Pesan Menu
-5. Cari Menu
-6. Hitung Total
-7. Simpan Data
-8. Keluar
+Nama Produk                 Qty   Subtotal
+------------------------------------------
+Serum Somethinc              2    Rp230000
+Lip Tint Implora             1    Rp28000
+------------------------------------------
+TOTAL BELANJA               Rp258000
 
-Pilih Menu :
-```
-
----
-
-# Contoh Transaksi
-
-```
-Nomor Menu : 1
-Jumlah : 2
-
-Nomor Menu : 5
-Jumlah : 1
-
-========================
-TOTAL BAYAR : Rp48.000
-
-Uang Bayar : Rp50.000
-
-Kembalian : Rp2.000
-
-Terima kasih telah berkunjung di Cafe.
+Bayar                       Rp300000
+Kembalian                    Rp42000
+==========================================
+Terima Kasih Telah Berbelanja
+Glow Beauty Skincare Store
+==========================================
 ```
 
 ---
 
-# Kesimpulan
+## Identitas
 
-Program Sistem Kasir Cafe berhasil menerapkan konsep Pemrograman Berorientasi Objek (OOP) menggunakan bahasa Dart. Seluruh fitur utama seperti pengelolaan menu, transaksi kasir, pencarian data, perhitungan total harga, validasi data menggunakan exception, serta simulasi penyimpanan data dengan Async/Await telah diimplementasikan sesuai dengan ketentuan tugas UAS.
+**Nama Program :** Sistem Toko Skincare Glow Beauty
+
+**Bahasa Pemrograman :** Dart
+
+**IDE :** Visual Studio Code
+
+**Tipe Aplikasi :** Console Application (CLI)
+
+---
+
+## Kesimpulan
+
+Program Sistem Toko Skincare Glow Beauty berhasil menerapkan konsep Object Oriented Programming (OOP) seperti Encapsulation, Inheritance, Polymorphism, Collection, Higher Order Function, Exception Handling, dan Async/Await. Program ini juga dilengkapi dengan sistem kasir yang mampu melakukan transaksi, menghitung total belanja, menerima pembayaran, menghitung kembalian, serta mencetak struk transaksi.
